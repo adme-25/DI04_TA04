@@ -15,42 +15,63 @@ export class BarChartComponent  implements OnInit {
 
   constructor(private elem: ElementRef, private rend: Renderer2) { }
   
+  @Input() datos: number [] = [];
+  @Input() categorias: string[]= [];
+  @Input() backgroundColor: string[] = [];
+  @Input() borderColor: string[] =[];
+  @Input() tipoChartSeleccionado: string="";
+
   ngOnInit() {
     this.inicializarChart();
   }
   
   private inicializarChart(){
-    // datos
-    const data = {
-      labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
-      datasets: [
-      {
-        label: 'Dataset 1',
-        data: [65, 59, 80, 81, 56, 55, 40],
-        fill: false,
-        backgroundColor: [
-          'rgba(255, 99, 132, 0.2)',
-          'rgba(255, 159, 64, 0.2)',
-          'rgba(255, 205, 86, 0.2)',
-          'rgba(75, 192, 192, 0.2)',
-          'rgba(54, 162, 235, 0.2)',
-          'rgba(153, 102, 255, 0.2)',
-          'rgba(201, 203, 207, 0.2)'
-        ],
-        borderColor: [
-          'rgb(255, 99, 132)',
-          'rgb(255, 159, 64)',
-          'rgb(255, 205, 86)',
-          'rgb(75, 192, 192)',
-          'rgb(54, 162, 235)',
-          'rgb(153, 102, 255)',
-          'rgb(201, 203, 207)'
-        ],
-        tension: 0.1
-      }
-    ]
-    };
-    
+
+    let data = null;
+      
+     if (this.tipoChartSeleccionado === "bar-chart"){
+      // Datos asignados con los valores que vienen desde tab6
+      data = {
+        labels: this.categorias,
+        datasets: [ {
+          label: 'My Param Dataset',
+          data: this.datos,
+          fill: false,
+          backgroundColor: this.backgroundColor,
+          borderColor: this.borderColor,
+          tension: 0.1
+        } ]
+      };
+    } else {
+      // // Datos asignados aquí
+      data = {
+        labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
+        datasets: [ {
+          label: 'My First Dataset',
+          data: [65, 59, 80, 81, 56, 55, 40],
+          fill: false,
+          backgroundColor: [
+            'rgba(255, 99, 132, 0.2)',
+            'rgba(255, 159, 64, 0.2)',
+            'rgba(255, 205, 86, 0.2)',
+            'rgba(75, 192, 192, 0.2)',
+            'rgba(54, 162, 235, 0.2)',
+            'rgba(153, 102, 255, 0.2)',
+            'rgba(201, 203, 207, 0.2)'
+          ],
+          borderColor: [
+            'rgb(255, 99, 132)',
+            'rgb(255, 159, 64)',
+            'rgb(255, 205, 86)',
+            'rgb(75, 192, 192)',
+            'rgb(54, 162, 235)',
+            'rgb(153, 102, 255)',
+            'rgb(201, 203, 207)'
+          ],
+          tension: 0.1
+        } ]
+      };
+    }
     //Crear el elemento div    
     const div = this.rend.createElement('div');
     // Establecer las propiedad del div que se necesiten
