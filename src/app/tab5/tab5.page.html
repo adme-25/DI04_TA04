@@ -1,0 +1,23 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-segment [value]="tipoChartSeleccionado" [(ngModel)]="tipoChartSeleccionado" (ionChange)="CambioSegmento($event)">
+      <ion-segment-button value="bar-chart">
+        Bar Chart
+      </ion-segment-button>
+      <ion-segment-button value="line-chart">
+        Line Chart
+      </ion-segment-button>
+      <ion-segment-button value="pie-chart">
+        Pie Chart
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <app-bar-chart  *ngIf="tipoChartSeleccionado === 'bar-chart'"></app-bar-chart>
+  <!--En el segmento "Line-Chart" mostraremos únicamente su correspondiente gráfica-->
+  <app-line-chart *ngIf="tipoChartSeleccionado === 'line-chart'"></app-line-chart>
+  <!--En el segmento "Pie-Chart" mostraremos únicamente su correspondiente gráfica-->
+  <app-pie-chart *ngIf="tipoChartSeleccionado === 'pie-chart'"></app-pie-chart>
+</ion-content>
